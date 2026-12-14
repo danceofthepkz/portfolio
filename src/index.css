@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* Design tokens: "Explorable Lab Notebook / Scientific Zine" */
+@theme {
+  --color-paper: #faf7f2;
+  --color-card: #fffdf9;
+  --color-ink: #262320;
+  --color-ink-soft: #665e55;
+  --color-edge: #e5dec9;
+  --color-sage: #4c7c6b;
+  --color-terracotta: #d96b43;
+  --color-softindigo: #4a6fa5;
+  --color-sticky: #f7e7a9;
+
+  /* One plain system sans everywhere (the same stack as the thesis article); real monospace only for inline code. */
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-hand: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shared card surface: flat, thin border */
+.paper-card {
+  background: var(--color-card);
+  border: 1px solid rgba(38, 35, 32, 0.28);
+  border-radius: 6px;
+}
+
+/* Mono pill button */
+.ink-button {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 4px;
+  background: var(--color-card);
+  padding: 0.4rem 0.7rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ink-button:hover {
+  background: var(--color-ink);
+  color: var(--color-card);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-softindigo);
+  outline-offset: 3px;
+}
+
+/* Mascot speech bubbles */
+.mascot .bubble {
+  opacity: 0;
+  transform: translateY(4px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.mascot:hover .bubble,
+.mascot:focus-visible .bubble,
+.mascot[data-open="true"] .bubble {
+  opacity: 1;
+  transform: none;
+}
+.mascot svg {
+  transition: transform 0.18s ease;
+}
+.mascot:hover svg,
+.mascot:focus-visible svg {
+  transform: translateY(-3px) rotate(-3deg);
+}
+
+/* Brief pulse on the card a mascot points to */
+@keyframes card-nudge {
+  0%, 100% { transform: none; }
+  30% { transform: translate(-2px, -3px) rotate(-0.4deg); }
+  60% { transform: translate(1px, 0) rotate(0.3deg); }
+}
+.card-nudge {
+  animation: card-nudge 0.7s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Range sliders inside toys */
+.toy-range {
+  accent-color: var(--color-terracotta);
+  height: 1.1rem;
+  cursor: pointer;
+}
+
+/* Toy micro-animations */
+@keyframes toy-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+.toy-shake { animation: toy-shake 0.36s ease; }
+
+@keyframes toy-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.94); }
+  70% { transform: translateY(-1px) scale(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+.toy-pop { animation: toy-pop 0.28s ease-out both; }
+
+@keyframes toy-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+.toy-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: toy-pulse 1.3s ease-in-out infinite;
+}
+
+/* chart lines that draw themselves in (path needs pathLength="1") */
+@keyframes toy-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.toy-draw {
+  stroke-dasharray: 1;
+  animation: toy-draw 0.9s ease-out both;
+}
+
+/* Mascot idle motion: a slow float, a blink, and a twinkle on the small accents */
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes mascot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes mascot-spark {
+  0%, 100% { opacity: 0.35; transform: translateY(1px); }
+  50% { opacity: 1; transform: translateY(-1.5px); }
+}
+.mascot-float { animation: mascot-float 3.6s ease-in-out infinite; }
+li:nth-child(2) .mascot-float { animation-delay: -1.2s; }
+li:nth-child(3) .mascot-float { animation-delay: -2.4s; }
+.mascot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-blink 4.8s ease-in-out infinite;
+}
+li:nth-child(2) .mascot-eye { animation-delay: -1.7s; }
+li:nth-child(3) .mascot-eye { animation-delay: -3.1s; }
+.mascot-spark { animation: mascot-spark 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float, .mascot-eye, .mascot-spark { animation: none; }
+}
+
+/* Typing dots in the ScamPilot chat replica */
+@keyframes sp-dot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+.sp-dot { animation: sp-dot 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sp-dot { animation: none; } }
